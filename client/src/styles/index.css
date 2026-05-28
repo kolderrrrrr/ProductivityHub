@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f6f8fb;
+  color: #172033;
+}
+
+.dark body {
+  background: #0f172a;
+  color: #e5edf7;
+}
+
+@layer components {
+  .glass-panel {
+    @apply border border-white/70 bg-white/80 shadow-card backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/75;
+  }
+
+  .input {
+    @apply w-full rounded-2xl border border-line bg-white/80 px-4 py-3 text-sm outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10 dark:border-white/10 dark:bg-white/5;
+  }
+
+  .button {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold transition active:scale-[0.98];
+  }
+
+  .button-primary {
+    @apply button bg-ink text-white shadow-soft hover:bg-slate-800 dark:bg-white dark:text-slate-950;
+  }
+
+  .button-soft {
+    @apply button border border-line bg-white/80 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10;
+  }
+
+  .card {
+    @apply glass-panel rounded-3xl p-5;
+  }
+
+  .pill {
+    @apply rounded-full border border-line bg-white/70 px-3 py-1 text-xs font-medium dark:border-white/10 dark:bg-white/5;
+  }
+}
