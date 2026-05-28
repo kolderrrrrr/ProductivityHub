@@ -23,7 +23,7 @@ export async function dashboard(req, res, next) {
     const completed = todos.filter((todo) => todo.completed).length;
 
     res.json({
-      greeting: `Welcome back, ${req.user.name}`,
+      greeting: `С возвращением, ${req.user.name}`,
       todayTodos,
       recentNotes: notes,
       habits,

@@ -7,12 +7,15 @@ import Skeleton from '../components/Skeleton.jsx';
 import { useResource } from '../components/useResource.js';
 
 const fields = [
-  { name: 'title', label: 'Title', placeholder: 'Ship landing page' },
-  { name: 'description', label: 'Description', type: 'textarea' },
-  { name: 'priority', label: 'Priority', type: 'select', options: [{ value: 'LOW', label: 'Low' }, { value: 'MEDIUM', label: 'Medium' }, { value: 'HIGH', label: 'High' }] },
-  { name: 'status', label: 'Status', type: 'select', options: [{ value: 'TODO', label: 'Todo' }, { value: 'IN_PROGRESS', label: 'In progress' }, { value: 'DONE', label: 'Done' }] },
-  { name: 'deadline', label: 'Deadline', type: 'date' }
+  { name: 'title', label: 'Название', placeholder: 'Подготовить презентацию' },
+  { name: 'description', label: 'Описание', type: 'textarea' },
+  { name: 'priority', label: 'Приоритет', type: 'select', options: [{ value: 'LOW', label: 'Низкий' }, { value: 'MEDIUM', label: 'Средний' }, { value: 'HIGH', label: 'Высокий' }] },
+  { name: 'status', label: 'Статус', type: 'select', options: [{ value: 'TODO', label: 'К выполнению' }, { value: 'IN_PROGRESS', label: 'В работе' }, { value: 'DONE', label: 'Готово' }] },
+  { name: 'deadline', label: 'Дедлайн', type: 'date' }
 ];
+
+const filterLabels = { all: 'Все', open: 'Активные', done: 'Готовые' };
+const priorityLabels = { LOW: 'Низкий', MEDIUM: 'Средний', HIGH: 'Высокий' };
 
 export default function Todos() {
   const { items, loading, create, update, remove } = useResource('todos');
@@ -30,22 +33,22 @@ export default function Todos() {
 
   return (
     <>
-      <SectionHeader eyebrow="Execution" title="Todos">
-        <button className="button-primary" onClick={() => setModal(true)}><Plus size={18} />New task</button>
+      <SectionHeader eyebrow="Выполнение" title="Задачи">
+        <button className="button-primary" onClick={() => setModal(true)}><Plus size={18} />Новая задача</button>
       </SectionHeader>
-      <div className="mb-5 flex gap-2">{['all', 'open', 'done'].map((item) => <button key={item} className={filter === item ? 'button-primary py-2' : 'button-soft py-2'} onClick={() => setFilter(item)}>{item}</button>)}</div>
+      <div className="mb-5 flex gap-2">{['all', 'open', 'done'].map((item) => <button key={item} className={filter === item ? 'button-primary py-2' : 'button-soft py-2'} onClick={() => setFilter(item)}>{filterLabels[item]}</button>)}</div>
       {loading ? <Skeleton /> : <div className="grid gap-3">
         {filtered.map((todo) => (
           <div key={todo.id} className="card flex flex-col gap-4 sm:flex-row sm:items-center">
             <button className={`grid h-10 w-10 place-items-center rounded-2xl border ${todo.completed ? 'bg-mint text-white' : 'border-line dark:border-white/10'}`} onClick={() => update(todo.id, { completed: !todo.completed, status: !todo.completed ? 'DONE' : 'TODO' })}>{todo.completed && <Check size={18} />}</button>
-            <div className="flex-1"><h3 className="font-extrabold">{todo.title}</h3><p className="text-sm text-slate-500">{todo.description || 'No description'}</p></div>
-            <span className="pill">{todo.priority}</span>
-            <span className="pill">{todo.deadline ? new Date(todo.deadline).toLocaleDateString() : 'No deadline'}</span>
+            <div className="flex-1"><h3 className="font-extrabold">{todo.title}</h3><p className="text-sm text-slate-500">{todo.description || 'Без описания'}</p></div>
+            <span className="pill">{priorityLabels[todo.priority] || todo.priority}</span>
+            <span className="pill">{todo.deadline ? new Date(todo.deadline).toLocaleDateString('ru-RU') : 'Без дедлайна'}</span>
             <button className="button-soft px-3" onClick={() => remove(todo.id)}><Trash2 size={16} /></button>
           </div>
         ))}
       </div>}
-      <Modal open={modal} title="New task" onClose={() => setModal(false)}>
+      <Modal open={modal} title="Новая задача" onClose={() => setModal(false)}>
         <ResourceForm fields={fields} values={values} setValues={setValues} onSubmit={submit} />
       </Modal>
     </>

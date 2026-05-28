@@ -15,7 +15,7 @@ function Protected({ children }) {
   const { user, loading } = useAuth();
 
   if (loading) {
-    return <div className="flex min-h-screen items-center justify-center bg-mist text-sm">Loading workspace...</div>;
+    return <div className="flex min-h-screen items-center justify-center bg-mist text-sm">Готовим рабочее пространство...</div>;
   }
 
   return user ? children : <Navigate to="/login" replace />;

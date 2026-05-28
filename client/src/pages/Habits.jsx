@@ -8,10 +8,10 @@ import { resources } from '../api/client.js';
 import { useResource } from '../components/useResource.js';
 
 const fields = [
-  { name: 'title', label: 'Title', placeholder: 'Morning reading' },
-  { name: 'description', label: 'Description' },
-  { name: 'color', label: 'Color', type: 'color' },
-  { name: 'target', label: 'Daily target', type: 'number' }
+  { name: 'title', label: 'Название', placeholder: 'Утреннее чтение' },
+  { name: 'description', label: 'Описание' },
+  { name: 'color', label: 'Цвет', type: 'color' },
+  { name: 'target', label: 'Цель на день', type: 'number' }
 ];
 
 function isToday(date) {
@@ -48,8 +48,8 @@ export default function Habits() {
 
   return (
     <>
-      <SectionHeader eyebrow="Consistency" title="Habits">
-        <button className="button-primary" onClick={() => setModal(true)}><Plus size={18} />New habit</button>
+      <SectionHeader eyebrow="Регулярность" title="Привычки">
+        <button className="button-primary" onClick={() => setModal(true)}><Plus size={18} />Новая привычка</button>
       </SectionHeader>
       {loading ? <Skeleton /> : <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {items.map((habit) => {
@@ -57,19 +57,19 @@ export default function Habits() {
           return (
             <div key={habit.id} className="card">
               <div className="mb-5 flex items-start justify-between">
-                <div className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-2xl text-white" style={{ background: habit.color }}><Target size={19} /></span><div><h3 className="font-extrabold">{habit.title}</h3><p className="text-sm text-slate-500">{habit.description || 'Daily habit'}</p></div></div>
+                <div className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-2xl text-white" style={{ background: habit.color }}><Target size={19} /></span><div><h3 className="font-extrabold">{habit.title}</h3><p className="text-sm text-slate-500">{habit.description || 'Ежедневная привычка'}</p></div></div>
                 <button className="button-soft px-3" onClick={() => remove(habit.id)}><Trash2 size={16} /></button>
               </div>
               <div className="mb-5 grid grid-cols-7 gap-2">{Array.from({ length: 28 }).map((_, index) => <div key={index} className={`aspect-square rounded-lg ${habit.completions?.[index] ? 'bg-mint' : 'bg-slate-100 dark:bg-white/10'}`} />)}</div>
               <div className="flex items-center justify-between">
-                <span className="pill inline-flex items-center gap-2"><Flame size={15} />{streak(habit.completions)} day streak</span>
-                <button className={done ? 'button-primary py-2' : 'button-soft py-2'} onClick={() => toggle(habit)}>{done ? 'Done today' : 'Mark done'}</button>
+                <span className="pill inline-flex items-center gap-2"><Flame size={15} />Серия: {streak(habit.completions)} дн.</span>
+                <button className={done ? 'button-primary py-2' : 'button-soft py-2'} onClick={() => toggle(habit)}>{done ? 'Готово сегодня' : 'Отметить'}</button>
               </div>
             </div>
           );
         })}
       </div>}
-      <Modal open={modal} title="New habit" onClose={() => setModal(false)}>
+      <Modal open={modal} title="Новая привычка" onClose={() => setModal(false)}>
         <ResourceForm fields={fields} values={values} setValues={setValues} onSubmit={submit} />
       </Modal>
     </>

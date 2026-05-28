@@ -1,6 +1,6 @@
 import { Save } from 'lucide-react';
 
-export default function ResourceForm({ fields, values, setValues, onSubmit, submitLabel = 'Save' }) {
+export default function ResourceForm({ fields, values, setValues, onSubmit, submitLabel = 'Сохранить' }) {
   return (
     <form className="grid gap-4" onSubmit={onSubmit}>
       {fields.map((field) => (

@@ -67,7 +67,7 @@ export function update(resource) {
       const existing = await model.findFirst({ where: { id: req.params.id, userId: req.user.id } });
 
       if (!existing) {
-        return res.status(404).json({ message: 'Item not found' });
+        return res.status(404).json({ message: 'Запись не найдена' });
       }
 
       const item = await model.update({
@@ -89,7 +89,7 @@ export function remove(resource) {
       const existing = await model.findFirst({ where: { id: req.params.id, userId: req.user.id } });
 
       if (!existing) {
-        return res.status(404).json({ message: 'Item not found' });
+        return res.status(404).json({ message: 'Запись не найдена' });
       }
 
       await model.delete({ where: { id: req.params.id } });
@@ -105,7 +105,7 @@ export async function toggleHabit(req, res, next) {
     const habit = await prisma.habit.findFirst({ where: { id: req.params.id, userId: req.user.id } });
 
     if (!habit) {
-      return res.status(404).json({ message: 'Habit not found' });
+      return res.status(404).json({ message: 'Привычка не найдена' });
     }
 
     const day = new Date(req.body.date || new Date());

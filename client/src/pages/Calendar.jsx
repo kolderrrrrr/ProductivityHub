@@ -6,12 +6,14 @@ import SectionHeader from '../components/SectionHeader.jsx';
 import { useResource } from '../components/useResource.js';
 
 const eventFields = [
-  { name: 'title', label: 'Title', placeholder: 'Deep work block' },
-  { name: 'description', label: 'Description', type: 'textarea' },
-  { name: 'type', label: 'Type', type: 'select', options: [{ value: 'EVENT', label: 'Event' }, { value: 'TASK', label: 'Task' }, { value: 'NOTE', label: 'Note' }] },
-  { name: 'start', label: 'Start', type: 'datetime-local' },
-  { name: 'end', label: 'End', type: 'datetime-local' }
+  { name: 'title', label: 'Название', placeholder: 'Фокус-блок без встреч' },
+  { name: 'description', label: 'Описание', type: 'textarea' },
+  { name: 'type', label: 'Тип', type: 'select', options: [{ value: 'EVENT', label: 'Событие' }, { value: 'TASK', label: 'Задача' }, { value: 'NOTE', label: 'Заметка' }] },
+  { name: 'start', label: 'Начало', type: 'datetime-local' },
+  { name: 'end', label: 'Конец', type: 'datetime-local' }
 ];
+
+const kindLabels = { EVENT: 'Событие', TASK: 'Задача', NOTE: 'Заметка', HABIT: 'Привычка' };
 
 function sameDay(a, b) {
   return a && new Date(a).toDateString() === b.toDateString();
@@ -55,34 +57,34 @@ export default function Calendar() {
 
   return (
     <>
-      <SectionHeader eyebrow="Schedule" title="Calendar">
-        <button className="button-primary" onClick={() => { setValues({ start: selected.toISOString().slice(0, 16) }); setModal(true); }}><CalendarPlus size={18} />New event</button>
+      <SectionHeader eyebrow="Расписание" title="Календарь">
+        <button className="button-primary" onClick={() => { setValues({ start: selected.toISOString().slice(0, 16) }); setModal(true); }}><CalendarPlus size={18} />Новое событие</button>
       </SectionHeader>
       <div className="grid gap-6 lg:grid-cols-[1.35fr_0.65fr]">
         <div className="card">
-          <div className="mb-4 flex items-center justify-between"><h2 className="text-xl font-extrabold">{selected.toLocaleString('en', { month: 'long', year: 'numeric' })}</h2><button className="button-soft py-2" onClick={() => setSelected(new Date())}>Today</button></div>
-          <div className="grid grid-cols-7 gap-2 text-center text-xs font-bold text-slate-500">{['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => <span key={d}>{d}</span>)}</div>
+          <div className="mb-4 flex items-center justify-between"><h2 className="text-xl font-extrabold">{selected.toLocaleString('ru-RU', { month: 'long', year: 'numeric' })}</h2><button className="button-soft py-2" onClick={() => setSelected(new Date())}>Сегодня</button></div>
+          <div className="grid grid-cols-7 gap-2 text-center text-xs font-bold text-slate-500">{['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map((d) => <span key={d}>{d}</span>)}</div>
           <div className="mt-2 grid grid-cols-7 gap-2">
             {days.map((day) => {
               const count = allItems.filter((item) => sameDay(item.date, day)).length;
               return (
                 <button key={day.toISOString()} onClick={() => setSelected(day)} className={`min-h-24 rounded-2xl border p-2 text-left transition hover:bg-white dark:hover:bg-white/10 ${sameDay(day, selected) ? 'border-ink bg-white shadow-card dark:border-white/40 dark:bg-white/10' : 'border-line bg-white/50 dark:border-white/10 dark:bg-white/5'}`}>
                   <span className={`font-bold ${day.getMonth() !== selected.getMonth() ? 'text-slate-300 dark:text-slate-600' : ''}`}>{day.getDate()}</span>
-                  {count > 0 && <div className="mt-3 inline-flex rounded-full bg-brand px-2 py-1 text-[11px] font-bold text-white">{count} items</div>}
+                  {count > 0 && <div className="mt-3 inline-flex rounded-full bg-brand px-2 py-1 text-[11px] font-bold text-white">{count} эл.</div>}
                 </button>
               );
             })}
           </div>
         </div>
         <aside className="card">
-          <h2 className="mb-4 text-xl font-extrabold">{selected.toLocaleDateString()}</h2>
+          <h2 className="mb-4 text-xl font-extrabold">{selected.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })}</h2>
           <div className="space-y-3">
-            {selectedItems.map((item) => <div key={`${item.kind}-${item.id}`} className="rounded-2xl bg-slate-50 p-4 dark:bg-white/5"><p className="text-xs font-bold text-brand">{item.kind}</p><p className="font-bold">{item.title}</p></div>)}
-            <button className="button-soft w-full" onClick={() => { setValues({ start: selected.toISOString().slice(0, 16) }); setModal(true); }}><Plus size={18} />Add to this day</button>
+            {selectedItems.map((item) => <div key={`${item.kind}-${item.id}`} className="rounded-2xl bg-slate-50 p-4 dark:bg-white/5"><p className="text-xs font-bold text-brand">{kindLabels[item.kind] || item.kind}</p><p className="font-bold">{item.title}</p></div>)}
+            <button className="button-soft w-full" onClick={() => { setValues({ start: selected.toISOString().slice(0, 16) }); setModal(true); }}><Plus size={18} />Добавить на этот день</button>
           </div>
         </aside>
       </div>
-      <Modal open={modal} title="Calendar event" onClose={() => setModal(false)}>
+      <Modal open={modal} title="Событие в календаре" onClose={() => setModal(false)}>
         <ResourceForm fields={eventFields} values={values} setValues={setValues} onSubmit={submit} />
       </Modal>
     </>

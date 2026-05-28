@@ -4,13 +4,13 @@ import { useEffect, useMemo, useState } from 'react';
 import { useAuth } from '../context/AuthContext.jsx';
 
 const nav = [
-  { to: '/', label: 'Dashboard', icon: BarChart3 },
-  { to: '/notes', label: 'Notes', icon: NotebookPen },
-  { to: '/todos', label: 'Todos', icon: CheckSquare },
-  { to: '/calendar', label: 'Calendar', icon: CalendarDays },
-  { to: '/planner', label: 'Planner', icon: Workflow },
-  { to: '/habits', label: 'Habits', icon: Target },
-  { to: '/profile', label: 'Profile', icon: User }
+  { to: '/', label: 'Обзор', icon: BarChart3 },
+  { to: '/notes', label: 'Заметки', icon: NotebookPen },
+  { to: '/todos', label: 'Задачи', icon: CheckSquare },
+  { to: '/calendar', label: 'Календарь', icon: CalendarDays },
+  { to: '/planner', label: 'План дня', icon: Workflow },
+  { to: '/habits', label: 'Привычки', icon: Target },
+  { to: '/profile', label: 'Профиль', icon: User }
 ];
 
 export default function AppLayout() {
@@ -33,7 +33,7 @@ export default function AppLayout() {
           <div className="grid h-11 w-11 place-items-center rounded-2xl bg-ink text-white shadow-card dark:bg-white dark:text-slate-950">PH</div>
           <div>
             <p className="text-lg font-extrabold">ProductivityHub</p>
-            <p className="text-xs text-slate-500 dark:text-slate-400">Daily command center</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Центр управления днём</p>
           </div>
         </div>
         <nav className="space-y-1">
@@ -60,12 +60,12 @@ export default function AppLayout() {
             <button className="button-soft px-3 lg:hidden" onClick={() => setSidebarOpen(true)}><PanelLeft size={18} /></button>
             <div className="relative hidden flex-1 sm:block">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
-              <input className="input pl-11" placeholder="Search notes, tasks, events..." />
+              <input className="input pl-11" placeholder="Поиск по заметкам, задачам и событиям..." />
             </div>
-            <button className="button-soft px-3" onClick={() => setDark((value) => !value)} aria-label="Toggle theme">
+            <button className="button-soft px-3" onClick={() => setDark((value) => !value)} aria-label="Переключить тему">
               {dark ? <Sun size={18} /> : <Moon size={18} />}
             </button>
-            <button className="button-soft px-3" onClick={() => { logout(); navigate('/login'); }} aria-label="Logout"><LogOut size={18} /></button>
+            <button className="button-soft px-3" onClick={() => { logout(); navigate('/login'); }} aria-label="Выйти"><LogOut size={18} /></button>
             <div className="grid h-10 w-10 place-items-center rounded-2xl bg-white font-bold shadow-card dark:bg-white/10">{initials}</div>
           </div>
         </header>

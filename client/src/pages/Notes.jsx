@@ -8,11 +8,11 @@ import Skeleton from '../components/Skeleton.jsx';
 import { useResource } from '../components/useResource.js';
 
 const fields = [
-  { name: 'title', label: 'Title', placeholder: 'Weekly review' },
-  { name: 'content', label: 'Content', type: 'textarea', placeholder: 'Write your note...' },
-  { name: 'tags', label: 'Tags', placeholder: 'work, ideas, focus' },
-  { name: 'scheduledAt', label: 'Calendar date', type: 'date' },
-  { name: 'isFavorite', label: 'Favorite', type: 'checkbox' }
+  { name: 'title', label: 'Название', placeholder: 'Итоги недели' },
+  { name: 'content', label: 'Текст заметки', type: 'textarea', placeholder: 'Запишите мысль, идею или план...' },
+  { name: 'tags', label: 'Теги', placeholder: 'работа, идеи, фокус' },
+  { name: 'scheduledAt', label: 'Дата в календаре', type: 'date' },
+  { name: 'isFavorite', label: 'Добавить в избранное', type: 'checkbox' }
 ];
 
 export default function Notes() {
@@ -40,11 +40,11 @@ export default function Notes() {
 
   return (
     <>
-      <SectionHeader eyebrow="Knowledge" title="Notes">
-        <button className="button-primary" onClick={() => open()}><Plus size={18} />New note</button>
+      <SectionHeader eyebrow="Идеи и мысли" title="Заметки">
+        <button className="button-primary" onClick={() => open()}><Plus size={18} />Новая заметка</button>
       </SectionHeader>
-      <div className="relative mb-5"><Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} /><input className="input pl-11" placeholder="Search notes..." value={query} onChange={(e) => setQuery(e.target.value)} /></div>
-      {loading ? <Skeleton /> : filtered.length === 0 ? <EmptyState title="No notes yet" text="Capture ideas, meeting notes and references in seconds." action={<button className="button-primary mt-5" onClick={() => open()}><Plus size={18} />Create note</button>} /> : (
+      <div className="relative mb-5"><Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} /><input className="input pl-11" placeholder="Искать заметки..." value={query} onChange={(e) => setQuery(e.target.value)} /></div>
+      {loading ? <Skeleton /> : filtered.length === 0 ? <EmptyState title="Пока нет заметок" text="Сохраняйте идеи, выводы после встреч и важные мысли в пару кликов." action={<button className="button-primary mt-5" onClick={() => open()}><Plus size={18} />Создать заметку</button>} /> : (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((note) => (
             <article key={note.id} className="card transition hover:-translate-y-1">
@@ -59,7 +59,7 @@ export default function Notes() {
           ))}
         </div>
       )}
-      <Modal open={modal} title={editing ? 'Edit note' : 'New note'} onClose={() => { setModal(false); setEditing(null); setValues({}); }}>
+      <Modal open={modal} title={editing ? 'Редактировать заметку' : 'Новая заметка'} onClose={() => { setModal(false); setEditing(null); setValues({}); }}>
         <ResourceForm fields={fields} values={values} setValues={setValues} onSubmit={submit} />
       </Modal>
     </>

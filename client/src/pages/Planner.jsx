@@ -7,11 +7,11 @@ import Skeleton from '../components/Skeleton.jsx';
 import { useResource } from '../components/useResource.js';
 
 const fields = [
-  { name: 'title', label: 'Title', placeholder: 'Design review' },
-  { name: 'description', label: 'Description' },
-  { name: 'date', label: 'Date', type: 'date' },
-  { name: 'startTime', label: 'Start time', type: 'time' },
-  { name: 'endTime', label: 'End time', type: 'time' }
+  { name: 'title', label: 'Название', placeholder: 'Ревью дизайна' },
+  { name: 'description', label: 'Описание' },
+  { name: 'date', label: 'Дата', type: 'date' },
+  { name: 'startTime', label: 'Начало', type: 'time' },
+  { name: 'endTime', label: 'Конец', type: 'time' }
 ];
 
 export default function Planner() {
@@ -30,8 +30,8 @@ export default function Planner() {
 
   return (
     <>
-      <SectionHeader eyebrow="Daily plan" title="Planner">
-        <button className="button-primary" onClick={() => setModal(true)}><Plus size={18} />Add block</button>
+      <SectionHeader eyebrow="План на день" title="Планировщик">
+        <button className="button-primary" onClick={() => setModal(true)}><Plus size={18} />Добавить блок</button>
       </SectionHeader>
       <div className="mb-5 max-w-xs"><input className="input" type="date" value={date} onChange={(event) => setDate(event.target.value)} /></div>
       {loading ? <Skeleton /> : (
@@ -43,7 +43,7 @@ export default function Planner() {
                 <div key={hour} className="grid gap-3 border-b border-line pb-4 last:border-b-0 dark:border-white/10 sm:grid-cols-[90px_1fr]">
                   <div className="flex items-center gap-2 text-sm font-bold text-slate-500"><Clock size={16} />{hour}</div>
                   <div className="grid gap-3">
-                    {slot.length === 0 ? <div className="rounded-2xl border border-dashed border-line p-4 text-sm text-slate-400 dark:border-white/10">Open focus slot</div> : slot.map((task) => (
+                    {slot.length === 0 ? <div className="rounded-2xl border border-dashed border-line p-4 text-sm text-slate-400 dark:border-white/10">Свободный слот для фокуса</div> : slot.map((task) => (
                       <button key={task.id} onClick={() => update(task.id, { completed: !task.completed })} className={`rounded-2xl p-4 text-left transition hover:-translate-y-0.5 ${task.completed ? 'bg-mint/15 text-slate-500 line-through' : 'bg-white shadow-card dark:bg-white/10'}`}>
                         <p className="font-extrabold">{task.title}</p>
                         <p className="text-sm text-slate-500">{task.startTime} - {task.endTime}</p>
@@ -56,7 +56,7 @@ export default function Planner() {
           </div>
         </div>
       )}
-      <Modal open={modal} title="Plan time block" onClose={() => setModal(false)}>
+      <Modal open={modal} title="Запланировать блок времени" onClose={() => setModal(false)}>
         <ResourceForm fields={fields} values={values} setValues={setValues} onSubmit={submit} />
       </Modal>
     </>

@@ -20,7 +20,7 @@ export async function register(req, res, next) {
     res.status(201).json({ token: signToken(user), user: publicUser(user) });
   } catch (error) {
     if (error.code === 'P2002') {
-      return res.status(409).json({ message: 'Email already exists' });
+      return res.status(409).json({ message: 'Такой email уже зарегистрирован' });
     }
     next(error);
   }
@@ -33,7 +33,7 @@ export async function login(req, res, next) {
     const isValid = user && await bcrypt.compare(data.password, user.passwordHash);
 
     if (!isValid) {
-      return res.status(401).json({ message: 'Invalid email or password' });
+      return res.status(401).json({ message: 'Неверный email или пароль' });
     }
 
     res.json({ token: signToken(user), user: publicUser(user) });
